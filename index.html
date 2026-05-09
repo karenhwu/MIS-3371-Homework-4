@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="homework4.css" />
+  <title>Wu Medical Registration - HW4</title>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════
+       FIXED HEADER — Content Protection #1
+       Pinned to top; shows cookie-based welcome msg.
+  ════════════════════════════════════════════ -->
+  <header id="fixed-header">
+    <div class="hdr-left">
+      <img src="Medical Logo.jpg" alt="Wu Medical Logo" />
+      <div>
+        <div class="hdr-title">Wu Medical</div>
+        <div id="today-display"></div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div id="welcome-msg">Welcome!</div>
+      <div id="new-user-line"></div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════
+       iFRAME — embedded external resource in body
+  ════════════════════════════════════════════ -->
+  <div class="iframe-wrap">
+    <div class="iframe-label">&#127973; Find a Hospital Near You (iFrame)</div>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d110926.09790697247!2d-95.46933145898439!3d29.76047995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1shospitals+houston+tx!5e0!3m2!1sen!2sus!4v1715000000001"
+      height="260"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Hospitals near Houston, TX">
+    </iframe>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       SCROLLABLE FORM CONTENT
+  ════════════════════════════════════════════ -->
+  <div id="outerWrap">
+    <div id="formWrap">
+      <form id="regForm" action="thankyou.html" method="get">
+        <center>
+          <div class="format">
+            <table>
+
+              <tr><th colspan="4">Personal Information</th></tr>
+              <tr>
+                <td><label for="firstName">First Name <span class="req">*</span>:</label></td>
+                <td>
+                  <input type="text" name="firstName" id="firstName" required minlength="1" maxlength="30"
+                    title="1 to 30 characters. Letters, apostrophes, and dashes only." placeholder="FIRST" />
+                  <span class="err" id="err-firstName"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="middleInt">Middle Initial:</label></td>
+                <td>
+                  <input type="text" name="middleInt" id="middleInt" maxlength="1"
+                    title="One letter only." placeholder="M" />
+                  <span class="err" id="err-middleInt"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="lastName">Last Name <span class="req">*</span>:</label></td>
+                <td>
+                  <input type="text" name="lastName" id="lastName" required minlength="1" maxlength="30"
+                    title="1 to 30 characters. Letters, apostrophes, and dashes only." placeholder="LAST" />
+                  <span class="err" id="err-lastName"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="DOB">Date of Birth <span class="req">*</span>:</label></td>
+                <td>
+                  <input type="date" id="DOB" name="DOB" required
+                    title="Must not be in the future or more than 120 years ago." />
+                  <span class="err" id="err-DOB"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="SSN">Social Security Number <span class="req">*</span>:</label></td>
+                <td>
+                  <input type="password" name="SSN" id="SSN" required maxlength="11"
+                    title="9 digit SSN. Dashes will be added automatically." placeholder="XXX-XX-XXXX" />
+                  <span class="err" id="err-SSN"></span>
+                </td>
+              </tr>
+
+              <tr><th colspan="4"><hr>Contact Information</th></tr>
+              <tr>
+                <td><label for="address1">Address Line 1 <span class="req">*</span>:</label></td>
+                <td>
+                  <input type="text" name="address1" id="address1" required minlength="2" maxlength="30"
+                    title="2 to 30 characters." placeholder="ADDRESS LINE" />
+                  <span class="err" id="err-address1"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="address2">Address Line 2:</label></td>
+                <td>
+                  <input type="text" name="address2" id="address2" minlength="2" maxlength="30"
+                    title="Optional. 2 to 30 characters." placeholder="APT NO." />
+                  <span class="err" id="err-address2"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="city">City <span class="req">*</span>:</label></td>
+                <td>
+                  <input type="text" name="city" id="city" required minlength="2" maxlength="30"
+                    title="2 to 30 characters." placeholder="CITY" />
+                  <span class="err" id="err-city"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="state">State <span class="req">*</span>:</label></td>
+                <td>
+                  <!-- Populated by Fetch API from states.json -->
+                  <select name="state" id="state" required title="Select your US state.">
+                    <option value="">Loading states…</option>
+                  </select>
+                  <span class="err" id="err-state"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="zip">Zip Code <span class="req">*</span>:</label></td>
+                <td>
+                  <input type="text" name="zip" id="zip" required maxlength="5"
+                    title="5-digit ZIP code." placeholder="XXXXX" />
+                  <span class="err" id="err-zip"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="email">Email <span class="req">*</span>:</label></td>
+                <td>
+                  <input type="text" name="email" id="email" required maxlength="60"
+                    title="name@domain.tld format." placeholder="name@domain.com" />
+                  <span class="err" id="err-email"></span>
+                </td>
+              </tr>
+
+              <tr><th colspan="4"><hr>Patient Information</th></tr>
+              <tr>
+                <td><label>Medical History:</label></td>
+                <td>
+                  <input type="checkbox" name="conditions" value="High Blood Pressure" /> High Blood Pressure<br>
+                  <input type="checkbox" name="conditions" value="Diabetes" /> Diabetes<br>
+                  <input type="checkbox" name="conditions" value="Asthma" /> Asthma<br>
+                  <input type="checkbox" name="conditions" value="Covid-19" /> Covid-19<br>
+                  <input type="checkbox" name="conditions" value="Measles" /> Measles
+                </td>
+              </tr>
+              <tr>
+                <td><label>Reason For Visit <span class="req">*</span>:</label></td>
+                <td>
+                  <label><input type="radio" name="Reason" value="Checkup" required /> Checkup</label>
+                  <label><input type="radio" name="Reason" value="FollowUp" /> Follow Up</label>
+                  <label><input type="radio" name="Reason" value="Vaccination" /> Vaccination</label>
+                  <span class="err" id="err-Reason"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="range">Rate your Pain:</label></td>
+                <td>
+                  <div class="slider-wrap">
+                    <input type="range" name="range" id="range" min="1" max="10" value="1"
+                      oninput="updateSlider(this.value)" />
+                    <span id="sliderValue">1</span>
+                    <span id="painLabel">/ 10</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="notes">Description/Notes:</label></td>
+                <td>
+                  <textarea id="notes" name="notes" rows="3" cols="50"
+                    placeholder="Describe symptoms…"></textarea>
+                  <span class="err" id="err-notes"></span>
+                </td>
+              </tr>
+
+              <tr><th colspan="4"><hr>Account Setup</th></tr>
+              <tr>
+                <td><label for="userId">User ID <span class="req">*</span>:</label></td>
+                <td>
+                  <input type="text" name="userId" id="userId" required minlength="5" maxlength="20"
+                    title="5-20 chars. Cannot start with a number. No spaces/specials." placeholder="USER ID" />
+                  <span class="err" id="err-userId"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="pword">Password <span class="req">*</span>:</label></td>
+                <td>
+                  <input type="password" name="pword" id="pword" required minlength="8"
+                    title="8+ chars. 1 uppercase, 1 lowercase, 1 digit. Cannot equal User ID." placeholder="PASSWORD" />
+                  <span class="err" id="err-pword"></span>
+                </td>
+              </tr>
+              <tr>
+                <td><label for="conPassword">Confirm Password <span class="req">*</span>:</label></td>
+                <td>
+                  <input type="password" name="conPassword" id="conPassword" required
+                    title="Passwords must match." placeholder="CONFIRM PASSWORD" />
+                  <span class="err" id="err-conPassword"></span>
+                </td>
+              </tr>
+
+              <!-- ══ REMEMBER ME ══ -->
+              <tr>
+                <td colspan="4">
+                  <div id="remember-strip">
+                    <input type="checkbox" id="rememberMe" name="rememberMe" checked />
+                    <label for="rememberMe">
+                      &#128274; Remember Me
+                      <span style="font-weight:normal; color:#555; font-size:0.87em;">
+                        &nbsp;— saves your name as a cookie &amp; form data in local storage for 48 hrs
+                      </span>
+                    </label>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="4">
+                  <center style="padding-top:15px;">
+                    <button type="button" id="validateBtn" onclick="runValidation()">Validate Data</button>
+                    <button type="submit" id="submitBtn" style="display:none;">Submit Registration</button>
+                    <br>
+                    <span id="globalMsg" style="color:green; font-weight:bold; margin-top:10px; display:block;"></span>
+                  </center>
+                </td>
+              </tr>
+
+            </table>
+          </div>
+        </center>
+      </form>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       FIXED FOOTER — Content Protection #2
+       Pinned to bottom; always visible while scrolling.
+  ════════════════════════════════════════════ -->
+  <footer id="fixed-footer">
+    <span>&#169; 2026 Wu Medical &nbsp;|&nbsp; 4401 MLK Blvd, Houston TX 77004</span>
+    <span>
+      <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="#">Contact Us</a> &nbsp;|&nbsp;
+      <a href="#">Facebook</a>
+    </span>
+  </footer>
+
+  <script src="homework4.js"></script>
+</body>
+</html>

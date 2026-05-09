@@ -1,0 +1,319 @@
+/*
+  Program name: MIS3371 homework4.css
+  Name: Karen Wu
+  Date Created: 02/15/2026
+  Date Last Edited: 05/08/2026
+  Version: 3.0
+  Description: HW4 stylesheet — extends HW3 with:
+               fixed header (content protection #1),
+               fixed footer (content protection #2),
+               iframe styling, remember-me UI, welcome banner.
+               Preserves original #A8E6CE / #B2EBF2 / #333 color scheme.
+*/
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: #f0faf5;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  /* Space reserved for fixed header + footer */
+  padding-top: 90px;
+  padding-bottom: 60px;
+}
+
+/* ══════════════════════════════════════════
+   FIXED HEADER — Content Protection #1
+   Stays pinned to top while page scrolls.
+══════════════════════════════════════════ */
+#fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  background-color: #A8E6CE;
+  border-bottom: 3px solid #2d7a5f;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 28px;
+  min-height: 72px;
+  gap: 16px;
+}
+
+#fixed-header .hdr-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#fixed-header img {
+  height: 50px;
+  width: auto;
+}
+
+#fixed-header .hdr-title {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #1a5c3e;
+  margin: 0;
+}
+
+#fixed-header .hdr-right {
+  text-align: right;
+  font-size: 0.83em;
+  color: #1a5c3e;
+}
+
+#welcome-msg {
+  font-weight: bold;
+  font-size: 1em;
+  color: #1a5c3e;
+}
+
+#new-user-line {
+  display: none; /* shown by JS when returning user cookie found */
+  font-size: 0.82em;
+  margin-top: 3px;
+  color: #2d7a5f;
+}
+
+#new-user-line a {
+  color: #c0392b;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#today-display {
+  font-size: 0.78em;
+  color: #2d7a5f;
+  margin-top: 2px;
+}
+
+/* ══════════════════════════════════════════
+   FIXED FOOTER — Content Protection #2
+   Stays pinned to bottom while page scrolls.
+══════════════════════════════════════════ */
+#fixed-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  background-color: #A8E6CE;
+  border-top: 3px solid #2d7a5f;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.10);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 28px;
+  min-height: 48px;
+  font-size: 0.82em;
+  color: #1a5c3e;
+}
+
+#fixed-footer a { color: #1a5c3e; text-decoration: underline; }
+#fixed-footer a:visited { color: #0e3d28; }
+
+/* ══════════════════════════════════════════
+   iFRAME SECTION
+══════════════════════════════════════════ */
+.iframe-wrap {
+  margin: 20px auto 24px auto;
+  max-width: 860px;
+  border: 2px solid #B2EBF2;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.iframe-label {
+  background-color: #B2EBF2;
+  color: #1a5c3e;
+  font-weight: bold;
+  font-size: 0.88em;
+  padding: 6px 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.iframe-wrap iframe {
+  display: block;
+  width: 100%;
+  border: none;
+}
+
+/* ══════════════════════════════════════════
+   REMEMBER ME STRIP
+══════════════════════════════════════════ */
+#remember-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #e6f7f0;
+  border: 1px solid #5cbf9a;
+  border-radius: 5px;
+  padding: 8px 14px;
+  margin: 14px 0 4px 0;
+  font-size: 0.9em;
+  color: #1a5c3e;
+  font-weight: bold;
+}
+
+#remember-strip input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #2d7a5f;
+  flex-shrink: 0;
+}
+
+#remember-strip label {
+  cursor: pointer;
+  font-weight: normal;
+  color: #1a5c3e;
+}
+
+/* ── Existing HW3 rules (preserved exactly) ── */
+
+header {
+  background-color: #A8E6CE;
+  padding: 20px;
+}
+
+table {
+  width: 100%;
+  margin: 20px 0;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #B2EBF2;
+}
+
+th {
+  background-color: #B2EBF2;
+}
+
+.format {
+  background-color: #fff;
+  padding: 10px;
+  display: inline-block;
+  min-width: 500px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="password"],
+select,
+textarea {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  padding: 5px 7px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  width: 95%;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #5cbf9a;
+  border-color: #5cbf9a;
+}
+
+input:invalid:not(:placeholder-shown) { border-color: #c0392b; }
+input:valid:not(:placeholder-shown)   { border-color: #27ae60; }
+
+button {
+  background-color: #A8E6CE;
+  border: none;
+  color: #333;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  margin: 4px;
+}
+button:hover { background-color: #7dcfb0; }
+
+.err {
+  display: block;
+  color: #c0392b;
+  font-size: 12px;
+  margin-top: 2px;
+  min-height: 14px;
+}
+
+.req { color: #c0392b; }
+
+.slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+input[type="range"] {
+  width: auto;
+  cursor: pointer;
+  accent-color: #2d7a5f;
+}
+#sliderValue {
+  font-weight: bold;
+  font-size: 15px;
+  min-width: 20px;
+}
+#painLabel { font-size: 12px; color: #555; }
+
+#outerWrap {
+  display: flex;
+  align-items: flex-start;
+  max-width: 900px;
+  margin: 0 auto;
+}
+#formWrap { flex: 1 1 auto; min-width: 0; }
+
+#reviewPanel {
+  display: none;
+  flex: 0 0 400px;
+  width: 400px;
+  background-color: #fff;
+  border: 2px solid #B2EBF2;
+  padding: 16px;
+  margin: 20px 10px;
+  box-sizing: border-box;
+}
+#reviewPanel h3 {
+  background-color: #B2EBF2;
+  padding: 8px;
+  margin: 0 0 10px 0;
+  text-align: center;
+  font-size: 14px;
+}
+#reviewContent table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 0;
+}
+#reviewContent th {
+  background-color: #A8E6CE;
+  text-align: left;
+  padding: 5px 7px;
+  font-size: 12px;
+  border: 1px solid #B2EBF2;
+}
+#reviewContent td {
+  padding: 4px 7px;
+  border: 1px solid #ddf0ec;
+  vertical-align: top;
+}
+.rv-label { font-weight: bold; color: #ffffff; width: 38%; }
+.rv-value { width: 37%; word-break: break-word; }
+.rv-pass  { color: green;   font-weight: bold; width: 25%; }
+.rv-error { color: #c0392b; font-weight: bold; width: 25%; }
+.rv-ok    { color: #888;    font-size: 11px;   width: 25%; }
